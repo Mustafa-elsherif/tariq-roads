@@ -164,6 +164,7 @@ def main() -> dict:
     out = ROOT / "docs" / "results.json"
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     trees.save(shipped, ROOT / "docs" / "model.json")
+    trees.save(shipped, ROOT / "src" / "tariq" / "model.json")
     return report
 
 
