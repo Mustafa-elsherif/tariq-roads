@@ -42,3 +42,20 @@ def test_a_run_at_the_end_is_kept():
     counted = np.full(5, 1000.0)
     counted[3:] = 0
     assert find(hours(5), counted, flat(5))[0].hours == 2
+
+
+def test_context_names_the_weather_most_hours_had():
+    from datetime import datetime, timedelta
+
+    from tariq.clean import build
+    from tariq.data import Row
+    from tariq.events import Drop, context
+
+    labels = ["Snow"] * 5 + ["Thunderstorm"]
+    rows = [
+        Row(datetime(2018, 4, 14) + timedelta(hours=i), 100, None, 270.0, 0.0, 0.0, 90, w, "")
+        for i, w in enumerate(labels)
+    ]
+    s = build(rows)
+    drop = Drop(s.start, 6, 600.0, 100.0)
+    assert context(s, drop) == {"weather": "Snow", "holiday": ""}

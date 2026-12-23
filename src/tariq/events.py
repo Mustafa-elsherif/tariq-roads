@@ -28,13 +28,20 @@ class Drop:
 
 
 def context(series, drop: Drop) -> dict:
-    """What the file itself recorded during a drop: the worst weather and any holiday."""
+    """What the file itself recorded during a drop: the weather most of its hours had (the
+    more severe on a tie) and any holiday. A single thunderstorm hour in a day of snow
+    should not name the day."""
     from .clean import SEVERITY
 
     i = int((drop.start - series.start).astype(int))
     span = slice(i, i + drop.hours)
     codes = series.weather[span]
-    worst = SEVERITY[int(codes.max())] if (codes >= 0).any() else "not recorded"
+    seen = codes[codes >= 0]
+    if len(seen):
+        counts = np.bincount(seen, minlength=len(SEVERITY))
+        worst = SEVERITY[int(np.flatnonzero(counts == counts.max())[-1])]
+    else:
+        worst = "not recorded"
     holiday = next((h for h in series.holiday[span] if h), "")
     return {"weather": worst, "holiday": holiday}
 

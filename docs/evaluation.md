@@ -37,11 +37,11 @@ Of forecasts for hours that turned out heavy, 5,500 vehicles or more, the middle
 
 Forecasting each day at 23:00 the evening before and looking for runs of hours below the range's low end, the largest shortfalls in the test year were:
 
-| Start | Hours | Expected | Counted | Weather recorded |
+| Start | Hours | Expected | Counted | Weather most hours had |
 |---|---|---|---|---|
-| Sat 14 Apr 2018, 05:00 | 23 | 67,179 | 26,343 | thunderstorm and snow |
+| Sat 14 Apr 2018, 05:00 | 23 | 67,179 | 26,343 | snow in 21 hours, one of thunder |
 | Mon 22 Jan 2018, 08:00 | 14 | 59,911 | 33,380 | snow |
-| Mon 5 Mar 2018, 06:00 | 20 | 77,824 | 51,768 | thunderstorm and snow |
+| Mon 5 Mar 2018, 06:00 | 20 | 77,824 | 51,768 | snow in 17 hours, one of thunder |
 | Tue 3 Apr 2018, 06:00 | 16 | 78,421 | 57,577 | snow |
 | Thu 11 Jan 2018, 06:00 | 18 | 80,916 | 60,355 | snow |
 
