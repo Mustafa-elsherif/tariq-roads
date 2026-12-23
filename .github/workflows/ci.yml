@@ -63,3 +63,17 @@ jobs:
           cp docs/results.json "$RUNNER_TEMP/committed.json"
           python scripts/evaluate.py > /dev/null
           python scripts/compare_results.py "$RUNNER_TEMP/committed.json" docs/results.json
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t tariq .
+      - name: Forecast and answer an MCP request without a network
+        run: |
+          docker run --rm --network none tariq forecast "2018-06-14 06:00" | grep "2018-06-14 07"
+          echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
+            | docker run --rm -i --network none tariq serve | grep forecast_day
