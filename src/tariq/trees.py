@@ -19,9 +19,9 @@ def export(model: HistGradientBoostingRegressor) -> dict:
         trees.append(
             {
                 "feature": np.where(leaf, -1, nodes["feature_idx"].astype(int)).tolist(),
+                # A threshold can equal a value seen in training, so it is kept exact.
                 "threshold": [
-                    0 if z else round(float(t), 5)
-                    for t, z in zip(nodes["num_threshold"], leaf, strict=True)
+                    0 if z else float(t) for t, z in zip(nodes["num_threshold"], leaf, strict=True)
                 ],
                 "left": np.where(leaf, -1, nodes["left"].astype(int)).tolist(),
                 "right": np.where(leaf, -1, nodes["right"].astype(int)).tolist(),
