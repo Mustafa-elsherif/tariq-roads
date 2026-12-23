@@ -71,46 +71,91 @@ def at(values: np.ndarray, index: int) -> float:
     return float(values[index]) if 0 <= index < len(values) else np.nan
 
 
+class Grid:
+    """The calendar of a series, computed once and shared by every origin."""
+
+    def __init__(self, series: Series, usual: np.ndarray):
+        self.series, self.usual = series, usual
+        self.hours, self.weekday, self.yday = calendar(series)
+        self.week = self.weekday * 24 + self.hours
+        self.holiday = (series.holiday != "").astype(float)
+
+    def rows(self, origin: int, weather: bool) -> np.ndarray:
+        """Features for the 24 hours after `origin`, whether or not they were counted.
+
+        Hours past the end of the series get the calendar they would have had.
+        """
+        s, v = self.series, self.series.volume
+        busy = level(s, self.usual, self.week, origin)
+        out = []
+        for h in range(1, HORIZON + 1):
+            j = origin + h
+            if j < len(v):
+                hour, day, holiday, yday, week = (
+                    self.hours[j],
+                    self.weekday[j],
+                    self.holiday[j],
+                    self.yday[j],
+                    self.week[j],
+                )
+            else:  # past the last hour: step the calendar on from the last one
+                k = len(v) - 1
+                ahead = j - k
+                hour = (self.hours[k] + ahead) % 24
+                day = (self.weekday[k] + (self.hours[k] + ahead) // 24) % 7
+                holiday, yday, week = (
+                    0.0,
+                    self.yday[k] + (self.hours[k] + ahead) // 24,
+                    day * 24 + hour,
+                )
+            row = [
+                h,
+                hour,
+                day,
+                holiday,
+                yday,
+                v[origin],
+                at(v, origin - 1),
+                at(v, j - 24),
+                at(v, j - WEEK),
+                self.usual[week],
+                busy,
+            ]
+            if weather:
+                code = at(s.weather, j)
+                row += [
+                    at(s.temp_c, j),
+                    at(s.rain_mm, j),
+                    at(s.snow_mm, j),
+                    at(s.clouds, j),
+                    code if code >= 0 else np.nan,
+                ]
+            out.append(row)
+        return np.array(out, dtype=float)
+
+
 def examples(series: Series, usual: np.ndarray, origins: np.ndarray, weather: bool):
     """Rows for each origin and horizon whose target hour was counted.
 
     Returns the features, the counts, and for each row its origin and horizon.
     """
-    hours, weekday, yday = calendar(series)
-    week = weekday * 24 + hours
-    holiday = (series.holiday != "").astype(float)
+    grid = Grid(series, usual)
     v = series.volume
     rows, targets, where = [], [], []
     for origin in origins:
         if np.isnan(v[origin]):
             continue
-        busy = level(series, usual, week, origin)
+        block = grid.rows(int(origin), weather)
         for h in range(1, HORIZON + 1):
             j = origin + h
             if j >= len(v) or np.isnan(v[j]):
                 continue
-            row = [
-                h,
-                hours[j],
-                weekday[j],
-                holiday[j],
-                yday[j],
-                v[origin],
-                at(v, origin - 1),
-                at(v, j - 24),
-                at(v, j - WEEK),
-                usual[week[j]],
-                busy,
-            ]
-            if weather:
-                row += [
-                    series.temp_c[j],
-                    series.rain_mm[j],
-                    series.snow_mm[j],
-                    series.clouds[j],
-                    series.weather[j] if series.weather[j] >= 0 else np.nan,
-                ]
-            rows.append(row)
+            rows.append(block[h - 1])
             targets.append(v[j])
             where.append((origin, h))
-    return np.array(rows, dtype=float), np.array(targets), np.array(where, dtype=int)
+    width = len(names(weather))
+    return (
+        np.array(rows, dtype=float).reshape(-1, width),
+        np.array(targets),
+        np.array(where, dtype=int).reshape(-1, 2),
+    )
