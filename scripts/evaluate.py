@@ -62,13 +62,15 @@ def main() -> dict:
         xv, yv, _ = f.examples(series, usual, sp.valid, weather)
         xs, ys, where = f.examples(series, usual, sp.test, weather)
         models = F.fit(xt, yt)
-        margin = F.widen(F.predict(models, xv), yv)
+        raw_valid = F.predict(models, xv)
+        margin = F.widen(raw_valid, yv)
+        raw_inside = float(np.mean((yv >= raw_valid[:, 0]) & (yv <= raw_valid[:, 2])))
         pred = F.apply(F.predict(models, xs), margin)
-        results[weather] = (pred, ys, where, xs, margin, len(yt), len(yv))
+        results[weather] = (pred, ys, where, xs, margin, len(yt), len(yv), raw_inside)
         if weather:
             shipped = trees.bundle(models, f.names(True), usual, margin)
 
-    pred, y, where, x, margin, n_train, n_valid = results[True]
+    pred, y, where, x, margin, n_train, n_valid, raw_inside = results[True]
     plain = results[False][0]
     days = (series.times[where[:, 0]] + np.timedelta64(1, "h")).astype("datetime64[D]")
     rows = {
@@ -111,6 +113,7 @@ def main() -> dict:
             "inside": round(float(inside.mean()), 4),
             "mean_width": round(float(np.mean(pred[:, 2] - pred[:, 0])), 1),
             "margin_from_validation": round(margin, 1),
+            "validation_inside_before_widening": round(raw_inside, 4),
         },
         "by_horizon": {
             "hours_ahead": list(range(1, f.HORIZON + 1)),

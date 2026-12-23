@@ -75,7 +75,8 @@
       "coverage_asked": 0.8,
       "inside": 0.821,
       "mean_width": 656.3,
-      "margin_from_validation": 42.3
+      "margin_from_validation": 42.3,
+      "validation_inside_before_widening": 0.7141
     },
     "by_horizon": {
       "hours_ahead": [
