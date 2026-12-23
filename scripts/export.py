@@ -30,7 +30,7 @@ def main() -> dict:
         "start": str(series.times[first]),
         "test_start": str(F.TEST_START),
         "volume": numbers(series.volume[span], 0),
-        "temp_c": numbers(series.temp_c[span]),
+        "temp_c": numbers(series.temp_c[span], 2),  # as cleaned; rounding changes forecasts
         "rain_mm": numbers(series.rain_mm[span], 2),
         "snow_mm": numbers(series.snow_mm[span], 2),
         "clouds": numbers(series.clouds[span], 0),
