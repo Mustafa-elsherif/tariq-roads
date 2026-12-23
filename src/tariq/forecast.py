@@ -49,12 +49,14 @@ def baselines(x: np.ndarray) -> dict[str, np.ndarray]:
 
 def model(quantile: float, seed: int = 0) -> HistGradientBoostingRegressor:
     # Hour, weekday and weather are treated as numbers: trees split them into any
-    # groups they need, and the exported trees stay simple for the browser.
+    # groups they need, and the exported trees stay simple for the browser. Half the
+    # trees of a 300-tree model cost 1 vehicle an hour of validation error and halve
+    # the file the page loads.
     return HistGradientBoostingRegressor(
         loss="quantile",
         quantile=quantile,
-        learning_rate=0.08,
-        max_iter=300,
+        learning_rate=0.15,
+        max_iter=150,
         max_leaf_nodes=31,
         min_samples_leaf=80,
         l2_regularization=1.0,
