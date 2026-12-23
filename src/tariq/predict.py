@@ -18,15 +18,21 @@ def shipped() -> dict:
         return trees.load(Path(path))
 
 
-def day(series: Series, payload: dict, origin: int, grid: Grid | None = None) -> np.ndarray:
-    """Low, middle and high counts for the 24 hours after `origin`."""
+def many(series: Series, payload: dict, origins, grid: Grid | None = None) -> np.ndarray:
+    """Low, middle and high counts for the 24 hours after each origin: shape (n, 24, 3)."""
     grid = grid or Grid(series, np.array(payload["usual"]))
-    x = grid.rows(origin, weather=len(payload["features"]) > 11)
+    weather = len(payload["features"]) > 11
+    x = np.concatenate([grid.rows(int(o), weather) for o in origins])
     pred = np.column_stack([trees.score(m, x) for m in payload["models"]])
     pred = np.clip(np.sort(pred, axis=1), 0, None)
     pred[:, 0] = np.clip(pred[:, 0] - payload["margin"], 0, None)
     pred[:, 2] += payload["margin"]
-    return pred
+    return pred.reshape(len(origins), 24, 3)
+
+
+def day(series: Series, payload: dict, origin: int, grid: Grid | None = None) -> np.ndarray:
+    """Low, middle and high counts for the 24 hours after `origin`."""
+    return many(series, payload, [origin], grid)[0]
 
 
 def index_of(series: Series, when: np.datetime64) -> int:

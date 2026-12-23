@@ -49,13 +49,10 @@ def show_drops(series, first: str, last: str, top: int, out) -> int:
     end = predict.index_of(series, np.datetime64(last, "h"))
     # One forecast a day, made at 23:00 for the next day, as a control room would.
     origins = [i for i in range(start, end) if times[i].astype(object).hour == 23]
-    preds, hours = [], []
-    for origin in origins:
-        preds.append(predict.day(series, payload, origin, grid))
-        hours.append(np.arange(origin + 1, origin + 25))
-    hours = np.concatenate(hours)
+    pred = predict.many(series, payload, origins, grid).reshape(-1, 3)
+    hours = (np.array(origins)[:, None] + np.arange(1, 25)).ravel()
     keep = hours < len(series)
-    pred = np.concatenate(preds)[keep]
+    pred = pred[keep]
     hours = hours[keep]
     found = events.find(times[hours], series.volume[hours], pred)
     print(f"{'start':<16} {'hours':>5} {'expected':>9} {'counted':>8} {'short':>6}", file=out)
