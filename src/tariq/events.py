@@ -27,6 +27,18 @@ class Drop:
         return self.missing / self.expected if self.expected else 0.0
 
 
+def context(series, drop: Drop) -> dict:
+    """What the file itself recorded during a drop: the worst weather and any holiday."""
+    from .clean import SEVERITY
+
+    i = int((drop.start - series.start).astype(int))
+    span = slice(i, i + drop.hours)
+    codes = series.weather[span]
+    worst = SEVERITY[int(codes.max())] if (codes >= 0).any() else "not recorded"
+    holiday = next((h for h in series.holiday[span] if h), "")
+    return {"weather": worst, "holiday": holiday}
+
+
 def find(
     times: np.ndarray,
     counted: np.ndarray,

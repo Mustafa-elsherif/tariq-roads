@@ -55,13 +55,16 @@ def show_drops(series, first: str, last: str, top: int, out) -> int:
     pred = pred[keep]
     hours = hours[keep]
     found = events.find(times[hours], series.volume[hours], pred)
-    print(f"{'start':<16} {'hours':>5} {'expected':>9} {'counted':>8} {'short':>6}", file=out)
+    head = f"{'start':<16} {'hours':>5} {'expected':>9} {'counted':>8} {'short':>6}  recorded"
+    print(head, file=out)
     for d in found[:top]:
-        print(
+        seen = events.context(series, d)
+        note = seen["weather"] + (f", {seen['holiday']}" if seen["holiday"] else "")
+        line = (
             f"{str(d.start).replace('T', ' '):<16} {d.hours:5d} {d.expected:9.0f} "
-            f"{d.counted:8.0f} {d.share:6.0%}",
-            file=out,
+            f"{d.counted:8.0f} {d.share:6.0%}  {note}"
         )
+        print(line, file=out)
     return 0
 
 
