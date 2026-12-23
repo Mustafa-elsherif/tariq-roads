@@ -114,7 +114,7 @@ def build(rows: list[Row]) -> Series:
     for i, day in enumerate(days):
         s.holiday[i] = holidays.get(day, "")
     runs = gaps(~np.isnan(s.volume))
-    longest = max(runs, key=lambda r: r[1])
+    longest = max(runs, key=lambda r: r[1], default=(0, 0))
     s.report = {
         "lines": len(rows),
         "hours_recorded": len(by_hour),
