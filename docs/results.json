@@ -1,0 +1,244 @@
+{
+  "data": {
+    "lines": 48204,
+    "hours_recorded": 40575,
+    "repeated_lines": 7629,
+    "hours_with_conflicting_counts": 0,
+    "hours_on_grid": 52551,
+    "hours_missing": 11976,
+    "gaps": 2588,
+    "longest_gap_hours": 7386,
+    "longest_gap_starts": "2014-08-08T02",
+    "temperatures_refused": 10,
+    "rain_refused": 1,
+    "holidays": 53
+  },
+  "split": {
+    "train_origins_before": "2016-09-30T00",
+    "valid": [
+      "2016-10-01T00",
+      "2017-09-29T23"
+    ],
+    "test": [
+      "2017-10-01T00",
+      "2018-09-30T23"
+    ]
+  },
+  "examples": {
+    "train": 249229,
+    "valid": 206113,
+    "test": 208668,
+    "test_days": 365
+  },
+  "test": {
+    "mean_abs_error": {
+      "Trees with the hour's weather": 204.7,
+      "Trees without weather": 204.7,
+      "Same hour last week": 343.1,
+      "Same hour yesterday": 568.3,
+      "Usual for the hour of the week": 264.6,
+      "Usual, scaled by the last day": 282.1
+    },
+    "share_with_a_forecast": {
+      "Trees with the hour's weather": 1.0,
+      "Trees without weather": 1.0,
+      "Same hour last week": 0.9969,
+      "Same hour yesterday": 0.9975,
+      "Usual for the hour of the week": 1.0,
+      "Usual, scaled by the last day": 1.0
+    },
+    "best_baseline": "Usual for the hour of the week",
+    "error_vs_mean_count": 0.0616,
+    "ci95_by_day": {
+      "weather": [
+        191.1,
+        218.6
+      ],
+      "plain": [
+        191.2,
+        218.8
+      ],
+      "best_baseline": [
+        242.0,
+        288.2
+      ],
+      "weather_minus_baseline": [
+        -75.9,
+        -45.2
+      ],
+      "weather_minus_plain": [
+        -2.3,
+        2.4
+      ]
+    },
+    "range": {
+      "coverage_asked": 0.8,
+      "inside": 0.821,
+      "mean_width": 656.3,
+      "margin_from_validation": 42.3
+    },
+    "by_horizon": {
+      "hours_ahead": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "trees": [
+        195.9,
+        197.9,
+        200.0,
+        200.9,
+        201.7,
+        201.8,
+        202.4,
+        202.5,
+        203.2,
+        203.3,
+        203.7,
+        203.7,
+        204.4,
+        205.0,
+        205.8,
+        206.7,
+        207.4,
+        207.8,
+        208.1,
+        208.2,
+        209.3,
+        209.9,
+        210.8,
+        211.4
+      ],
+      "best_baseline": [
+        265.3,
+        265.2,
+        265.0,
+        264.8,
+        264.6,
+        264.6,
+        264.5,
+        264.5,
+        264.5,
+        264.5,
+        264.5,
+        264.4,
+        264.4,
+        264.2,
+        264.0,
+        264.1,
+        264.2,
+        264.5,
+        264.4,
+        264.3,
+        264.7,
+        264.8,
+        264.9,
+        264.7
+      ],
+      "inside_range": [
+        0.831,
+        0.826,
+        0.825,
+        0.823,
+        0.823,
+        0.824,
+        0.824,
+        0.824,
+        0.823,
+        0.824,
+        0.824,
+        0.824,
+        0.82,
+        0.821,
+        0.82,
+        0.82,
+        0.82,
+        0.819,
+        0.817,
+        0.817,
+        0.816,
+        0.816,
+        0.813,
+        0.811
+      ]
+    },
+    "holidays": {
+      "hours": 6288,
+      "trees": 490.7,
+      "best_baseline": 1133.7,
+      "ordinary_days_trees": 195.8
+    },
+    "snow": {
+      "hours": 19167,
+      "trees_with_weather": 414.9,
+      "trees_without_weather": 425.4,
+      "count_vs_forecast_without_weather": -0.0803
+    },
+    "by_weather": {
+      "Clear": {
+        "hours": 73337,
+        "count_vs_forecast_without_weather": 0.0208
+      },
+      "Clouds": {
+        "hours": 66291,
+        "count_vs_forecast_without_weather": 0.013
+      },
+      "Haze": {
+        "hours": 2673,
+        "count_vs_forecast_without_weather": 0.0144
+      },
+      "Mist": {
+        "hours": 13095,
+        "count_vs_forecast_without_weather": 0.0119
+      },
+      "Fog": {
+        "hours": 2997,
+        "count_vs_forecast_without_weather": 0.0237
+      },
+      "Drizzle": {
+        "hours": 2087,
+        "count_vs_forecast_without_weather": 0.0195
+      },
+      "Rain": {
+        "hours": 21765,
+        "count_vs_forecast_without_weather": -0.0068
+      },
+      "Snow": {
+        "hours": 19167,
+        "count_vs_forecast_without_weather": -0.0803
+      },
+      "Thunderstorm": {
+        "hours": 7208,
+        "count_vs_forecast_without_weather": -0.0341
+      }
+    },
+    "heavy_hours": {
+      "threshold": 5500,
+      "hours": 30755,
+      "caught_by_middle": 0.914,
+      "false_alarms": 4363
+    }
+  },
+  "seconds": 27.7
+}
