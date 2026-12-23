@@ -25,7 +25,7 @@ Against the forecast without weather, snow hours carried 8.0% fewer vehicles, th
 
 ## The range
 
-The 80% range comes from three quantile models, widened by 42 vehicles on each side so that 80% of the validation year fell inside (conformalized quantile regression). In the test year 82.1% of counts fell inside, from 83.1% one hour ahead to 81.1% a day ahead. The range is 656 vehicles wide on average.
+The 80% range comes from three quantile models, widened by 42 vehicles on each side so that 80% of the validation year fell inside (conformalized quantile regression); before widening, it held 71.4%. In the test year 82.1% of counts fell inside, from 83.1% one hour ahead to 81.1% a day ahead. The range is 656 vehicles wide on average.
 
 ## Holidays and heavy hours
 

@@ -27,7 +27,7 @@ pinned CSV ──► data.py ──► clean.py ──► features.py ──► 
 ## Why these choices
 
 - **One model for all 24 horizons**, with the horizon as a feature, rather than 24 models. Hours ahead barely change the error, and one file is a third of the size.
-- **Quantile trees plus a conformal margin.** The raw 10th–90th range held only 71% of validation counts; widening it by the 80th percentile of validation misses fixes the coverage without retraining.
+- **Quantile trees plus a conformal margin.** The raw 10th–90th range held only 71.4% of validation counts; widening it by the 80th percentile of validation misses fixes the coverage without retraining.
 - **Trees as JSON, not pickles.** A pickle can run code when loaded. The JSON file holds only numbers, is checked before use, and runs in a browser.
 - **Thresholds kept exact.** Rounding a threshold that equals a training value sends that value the wrong way; a test guards it.
 - **No pandas.** Everything is NumPy arrays on one hourly grid, so features are indexes, and the browser can repeat them exactly.
