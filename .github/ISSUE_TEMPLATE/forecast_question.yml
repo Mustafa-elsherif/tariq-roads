@@ -1,0 +1,11 @@
+name: A forecast looks wrong
+description: A day, hour or drop that does not match what you know
+labels: [forecast]
+body:
+  - type: input
+    id: when
+    attributes: { label: Day and hour }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What you expected, and why }
