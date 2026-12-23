@@ -73,24 +73,45 @@ def check(payload: dict) -> dict:
 
 
 def score(model: dict, x: np.ndarray) -> np.ndarray:
-    """One model's predictions, without scikit-learn."""
+    """One model's predictions, without scikit-learn: every row walks a tree together."""
     out = np.full(len(x), model["baseline"])
+    rows = np.arange(len(x))
     for tree in model["trees"]:
-        for row in range(len(x)):
-            node = 0
-            while tree["left"][node] != -1:
-                value = x[row, tree["feature"][node]]
-                if np.isnan(value):
-                    go_left = tree["missing_left"][node]
-                else:
-                    go_left = value <= tree["threshold"][node]
-                node = tree["left"][node] if go_left else tree["right"][node]
-            out[row] += tree["value"][node]
+        arrays = tree.get("_arrays")
+        if arrays is None:  # convert once and keep, since a file is scored many times
+            arrays = tuple(
+                np.asarray(tree[k])
+                for k in ("feature", "threshold", "left", "right", "missing_left", "value")
+            )
+            tree["_arrays"] = arrays
+        feature, threshold, left, right, missing_left, value = arrays
+        node = np.zeros(len(x), dtype=int)
+        while True:
+            inner = left[node] != -1
+            if not inner.any():
+                break
+            at = node[inner]
+            v = x[rows[inner], feature[at]]
+            go_left = np.where(np.isnan(v), missing_left[at] == 1, v <= threshold[at])
+            node[inner] = np.where(go_left, left[at], right[at])
+        out += value[node]
     return out
 
 
 def save(payload: dict, path: Path) -> None:
-    path.write_text(json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf-8")
+    clean = {
+        **payload,
+        "models": [
+            {
+                **m,
+                "trees": [
+                    {k: v for k, v in t.items() if not k.startswith("_")} for t in m["trees"]
+                ],
+            }
+            for m in payload["models"]
+        ],
+    }
+    path.write_text(json.dumps(clean, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def load(path: Path) -> dict:
