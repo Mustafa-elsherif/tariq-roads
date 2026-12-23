@@ -6,8 +6,8 @@ from tariq import forecast as F
 
 def test_widen_reaches_the_asked_coverage():
     rng = np.random.default_rng(0)
-    y = rng.normal(0, 1, 5000)
-    pred = np.column_stack([np.full(5000, -0.5), np.zeros(5000), np.full(5000, 0.5)])
+    y = rng.normal(10, 1, 5000)  # counts are never negative, and the low end stops at zero
+    pred = np.column_stack([np.full(5000, 9.5), np.full(5000, 10.0), np.full(5000, 10.5)])
     margin = F.widen(pred, y, 0.8)
     out = F.apply(pred, margin)
     inside = np.mean((y >= out[:, 0]) & (y <= out[:, 2]))
