@@ -6,6 +6,7 @@ Writes docs/results.json and the shipped model, docs/model.json.
 from __future__ import annotations
 
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -44,7 +45,6 @@ def by_day_bootstrap(errors: dict[str, np.ndarray], days: np.ndarray, rounds=100
 
 
 def main() -> dict:
-    started = time.time()
     series = clean.build(data.read(data.fetch(ROOT / "data")))
     sp = F.split(series, step=TRAIN_STEP)
     usual = f.profile(series, int(sp.train[-1]) + 1)
@@ -161,7 +161,6 @@ def main() -> dict:
             "false_alarms": int(((pred[:, 1] >= 5500) & ~heavy).sum()),
         },
     }
-    report["seconds"] = round(time.time() - started, 1)
     out = ROOT / "docs" / "results.json"
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     trees.save(shipped, ROOT / "docs" / "model.json")
@@ -169,4 +168,6 @@ def main() -> dict:
 
 
 if __name__ == "__main__":
+    started = time.time()
     print(json.dumps(main()["test"], indent=1))
+    print(f"{time.time() - started:.0f} s", file=sys.stderr)
