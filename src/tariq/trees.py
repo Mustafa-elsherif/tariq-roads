@@ -11,6 +11,12 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 FORMAT = "tariq-trees-1"
 
 
+def bounded(t: float) -> float:
+    """JSON has no infinity. A split that sends every number left has an infinite threshold;
+    any number above all real counts and readings routes the same way."""
+    return float(np.clip(t, -1e300, 1e300))
+
+
 def export(model: HistGradientBoostingRegressor) -> dict:
     trees = []
     for (predictor,) in model._predictors:
@@ -21,7 +27,8 @@ def export(model: HistGradientBoostingRegressor) -> dict:
                 "feature": np.where(leaf, -1, nodes["feature_idx"].astype(int)).tolist(),
                 # A threshold can equal a value seen in training, so it is kept exact.
                 "threshold": [
-                    0 if z else float(t) for t, z in zip(nodes["num_threshold"], leaf, strict=True)
+                    0 if z else bounded(float(t))
+                    for t, z in zip(nodes["num_threshold"], leaf, strict=True)
                 ],
                 "left": np.where(leaf, -1, nodes["left"].astype(int)).tolist(),
                 "right": np.where(leaf, -1, nodes["right"].astype(int)).tolist(),
@@ -111,7 +118,9 @@ def save(payload: dict, path: Path) -> None:
             for m in payload["models"]
         ],
     }
-    path.write_text(json.dumps(clean, separators=(",", ":")) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(clean, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8"
+    )
 
 
 def load(path: Path) -> dict:

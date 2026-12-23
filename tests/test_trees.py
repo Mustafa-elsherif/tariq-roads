@@ -56,3 +56,8 @@ def test_broken_files_are_refused(fitted):
             bad["usual"] = [1.0]
         with pytest.raises(ValueError):
             trees.check(bad)
+
+
+def test_infinite_thresholds_become_numbers_json_can_hold():
+    assert trees.bounded(float("inf")) == 1e300 and trees.bounded(-float("inf")) == -1e300
+    assert trees.bounded(3.5) == 3.5
