@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Tariq day-ahead traffic</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="night" aria-hidden="true"><i class="glow"></i><i class="city"></i><i class="road"></i><i class="trails"></i></div>
+<main class="stage">
+  <nav class="rail glass" aria-label="Sections">
+    <a href="#day" class="on" aria-label="Day"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a>
+    <a href="#forecast" aria-label="Forecast"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/></svg></a>
+    <a href="#drops" aria-label="Drops"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg></a>
+    <a href="#method" aria-label="Method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg></a>
+    <a href="https://github.com/Mustafa-elsherif/tariq-roads" aria-label="Source code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></a>
+  </nav>
+
+  <div class="board">
+    <header class="top glass" id="day">
+      <div>
+        <h1>Tariq <span lang="ar">طريق</span></h1>
+        <p>Tomorrow's traffic on I-94 westbound between Minneapolis and St Paul, hour by hour, with a range that holds four times in five.</p>
+      </div>
+      <div class="controls">
+        <label class="pick"><span>Day</span><input type="date" id="day-pick" min="2017-10-01" max="2018-09-30"></label>
+        <label class="pick"><span>Forecast made</span><select id="made">
+          <option value="-1">the evening before, 23:00</option>
+          <option value="5">that morning, 05:00</option>
+          <option value="11">that noon, 11:00</option>
+        </select></label>
+      </div>
+    </header>
+
+    <div class="chips glass" id="what" role="group" aria-label="What if">
+      <span class="chips-label">What if</span>
+      <button type="button" data-what="recorded" aria-pressed="true">As recorded</button>
+      <button type="button" data-what="dry" aria-pressed="false">Clear and dry</button>
+      <button type="button" data-what="snow" aria-pressed="false">Snowing all day</button>
+      <button type="button" data-what="holiday" aria-pressed="false">A holiday</button>
+    </div>
+
+    <section class="figures" aria-label="Key figures">
+      <article class="glass tile"><h2>Busiest hour</h2><p class="big" id="t-peak">–</p><p class="note" id="t-peak-note"></p></article>
+      <article class="glass tile"><h2>Heavy hours</h2><p class="big" id="t-heavy">–</p><p class="note">expected at 5,500 vehicles or more</p></article>
+      <article class="glass tile"><h2>Error on this day</h2><p class="big" id="t-err">–</p><p class="note" id="t-err-note"></p></article>
+      <article class="glass tile"><h2>Inside the range</h2><p class="big" id="t-in">–</p><div class="meter"><b id="t-meter"></b></div></article>
+    </section>
+
+    <section id="forecast" class="glass panel chart-panel" aria-live="polite">
+      <div class="panel-head"><h2 id="c-title">Forecast</h2><p class="note" id="c-note"></p></div>
+      <svg id="chart" class="chart" role="img" aria-label="Forecast range and counted traffic"></svg>
+      <p class="legend"><span class="k band"></span>80% range <span class="k mid"></span>Forecast <span class="k seen"></span>Counted <span class="k usual"></span>Usual for the hour</p>
+    </section>
+
+    <section class="glass panel week-panel">
+      <h2>A usual week</h2>
+      <div id="week" class="week" role="img" aria-label="Usual traffic by weekday and hour"></div>
+      <p class="note">Median vehicles an hour on ordinary days, October 2012 to September 2016. Mornings peak at 07:00, afternoons at 16:00.</p>
+      <h2 class="sub">These 24 hours in total</h2>
+      <dl id="totals" class="totals"></dl>
+    </section>
+
+    <section id="drops" class="glass panel drop-panel">
+      <h2>Unexplained drops in the test year</h2>
+      <ol id="drop-list" class="rank"></ol>
+      <p class="note">Runs of hours far below the range's low end. Weather and holidays as the file recorded them. Select one to open its day.</p>
+    </section>
+
+    <section class="glass panel weather-panel">
+      <h2>Traffic against a forecast that ignores weather</h2>
+      <div id="weather" class="bars"></div>
+      <p class="note">Test year, all hours of each kind.</p>
+    </section>
+
+    <section class="glass panel trust-panel" id="method">
+      <h2>Can you trust it?</h2>
+      <ul id="facts" class="facts"></ul>
+    </section>
+
+    <section class="glass panel horizon-panel">
+      <div class="panel-head"><h2>Error by hours ahead</h2><p class="note">mean vehicles an hour, test year</p></div>
+      <svg id="horizon" class="chart small" role="img" aria-label="Error by hours ahead"></svg>
+      <p class="legend"><span class="k mid"></span>Trees <span class="k usual"></span>Usual for the hour of the week</p>
+    </section>
+  </div>
+</main>
+<script src="tariq.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
