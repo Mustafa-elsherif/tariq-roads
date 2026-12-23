@@ -1,4 +1,4 @@
-"""tariq fetch | check | forecast WHEN | drops."""
+"""tariq fetch | check | forecast WHEN | drops | serve."""
 
 from __future__ import annotations
 
@@ -80,6 +80,7 @@ def main(argv: list[str] | None = None, out=sys.stdout) -> int:
     drops.add_argument("--from", dest="first", default="2017-10-01T00")
     drops.add_argument("--to", dest="last", default="2018-09-30T00")
     drops.add_argument("--top", type=int, default=10)
+    commands.add_parser("serve", help="answer Model Context Protocol requests on stdin")
     args = parser.parse_args(argv)
     if args.action == "fetch":
         print(data.fetch(args.data), file=out)
@@ -90,6 +91,11 @@ def main(argv: list[str] | None = None, out=sys.stdout) -> int:
         report["same_as_second_copy"] = data.same_as_second_copy(args.data / data.NAME)
         print(json.dumps(report, indent=2), file=out)
         return 0 if report["same_as_second_copy"] else 1
+    if args.action == "serve":
+        from .mcp import Server
+
+        Server(series).serve()
+        return 0
     if args.action == "forecast":
         return show_forecast(series, args.when, out)
     return show_drops(series, args.first, args.last, args.top, out)
