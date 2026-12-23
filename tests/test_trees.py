@@ -20,7 +20,19 @@ def test_exported_trees_score_like_scikit_learn(fitted):
     models, x = fitted
     payload = trees.check(trees.bundle(models, ("a", "b", "c", "d"), np.ones(168), 12.0))
     for q, model in zip(payload["quantiles"], payload["models"], strict=True):
-        assert np.allclose(trees.score(model, x), models[q].predict(x), atol=0.05)
+        # Leaf values are rounded to a thousandth of a vehicle: 150 trees move a forecast
+        # by at most 0.075.
+        assert np.allclose(trees.score(model, x), models[q].predict(x), atol=0.08)
+
+
+def test_thresholds_equal_to_training_values_route_the_same(fitted):
+    models, x = fitted
+    model = trees.export(models[0.5])
+    exact = x[:5].copy()
+    tree = model["trees"][0]
+    node = next(i for i, left in enumerate(tree["left"]) if left != -1)
+    exact[:, tree["feature"][node]] = tree["threshold"][node]
+    assert np.allclose(trees.score(model, exact), models[0.5].predict(exact), atol=0.08)
 
 
 def test_a_round_trip_through_a_file(fitted, tmp_path):
