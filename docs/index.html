@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Tariq day-ahead traffic</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="night" aria-hidden="true"><i class="glow"></i><i class="city"></i><i class="road"></i><i class="trails"></i></div>
+<div class="room" aria-hidden="true"></div>
 <main class="stage">
   <nav class="rail glass" aria-label="Sections">
     <a href="#day" class="on" aria-label="Day"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a>
@@ -22,10 +22,14 @@
 
   <div class="board">
     <header class="top glass" id="day">
-      <div>
+      <div class="title">
         <h1>Tariq <span lang="ar">طريق</span></h1>
         <p>Tomorrow's traffic on I-94 westbound between Minneapolis and St Paul, hour by hour, with a range that holds four times in five.</p>
       </div>
+      <figure class="shot">
+        <img src="photos/i94.webp" alt="Evening traffic in Minneapolis on I-94, rows of red tail lights between lane lines and traffic cones" width="1280" height="442">
+        <figcaption>I-94, Minneapolis. Tony Webster, CC BY 2.0</figcaption>
+      </figure>
       <div class="controls">
         <label class="pick"><span>Day</span><input type="date" id="day-pick" min="2017-10-01" max="2018-09-30"></label>
         <label class="pick"><span>Forecast made</span><select id="made">
@@ -89,6 +93,7 @@
     </section>
   </div>
 </main>
+<footer class="credit">Data: John Hogue, Metro Interstate Traffic Volume, UCI Machine Learning Repository, CC BY 4.0, with counts from the Minnesota Department of Transportation. Photograph: I-94 traffic by Tony Webster, CC BY 2.0, Wikimedia Commons. Type: Overpass, SIL Open Font License. Built by <a href="https://github.com/Mustafa-elsherif">Mustafa ElSherif</a>.</footer>
 <script src="tariq.js"></script>
 <script src="app.js"></script>
 </body>
