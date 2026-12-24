@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tariq-roads"
-version = "0.1.0"
+version = "0.2.0"
 description = "Forecasts hourly highway traffic a day ahead with honest ranges and finds unexplained drops"
 readme = "README.md"
 requires-python = ">=3.11"
