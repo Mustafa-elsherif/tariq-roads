@@ -1,7 +1,6 @@
 """Open the page on a phone and a desktop size, and use every control."""
 
 import os
-import shutil
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -35,6 +34,9 @@ def exercise(page, port, width, shot=None):
     assert "14 Apr 2018" in page.inner_text("#c-title")
     assert page.locator("#week i").count() == 168
     assert page.locator("#totals div").count() == 3
+    # The photograph and the typefaces come from the site itself.
+    assert page.evaluate("document.querySelector('.shot img').naturalWidth") > 0
+    assert page.evaluate("document.fonts.check('700 40px Overpass')")
     assert page.locator("#weather .bar").count() >= 6
     assert page.locator("#facts li").count() == 4
     page.goto(f"http://127.0.0.1:{port}/#2018-01-22/snow", wait_until="networkidle")
@@ -54,14 +56,12 @@ if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as http:
         Thread(target=http.serve_forever, daemon=True).start()
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                executable_path=os.getenv("CHROME_BIN") or shutil.which("google-chrome")
-            )
+            browser = p.chromium.launch(channel=os.getenv("BROWSER_CHANNEL") or None)
             for width, height in ((390, 844), (1440, 1100)):
                 tab = browser.new_page(
                     viewport={"width": width, "height": height}, device_scale_factor=1.25
                 )
-                shot = os.getenv("CAPTURE") and width > 1000 and "docs/screen.png"
+                shot = os.getenv("CAPTURE") and width > 1000 and "/tmp/tariq-roads-screen.png"
                 exercise(tab, http.server_port, width, shot)
                 print("passed", width)
                 tab.close()
