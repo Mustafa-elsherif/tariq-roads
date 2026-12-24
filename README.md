@@ -8,7 +8,13 @@ Forecasts hourly traffic on a city highway a day ahead, with a range that holds 
 
 Six years of hourly counts from I-94 westbound between Minneapolis and St Paul, cleaned and checked, train gradient-boosted quantile trees. The trees ship as plain JSON and run the same way in Python, in the browser and behind an MCP server that assistants can call.
 
-![The dashboard on 14 April 2018, the day of the blizzard: 61% fewer vehicles than expected](docs/screen.png)
+[**Open the dashboard**](https://mustafa-elsherif.github.io/tariq-roads/) · [Evaluation](docs/evaluation.md) · [Model card](docs/model_card.md)
+
+![The dashboard over I-94 at night, on 14 April 2018, the day of the blizzard: 61% fewer vehicles than expected](docs/images/dashboard.webp)
+
+*Tariq* (طريق) is Arabic for a road. The dashboard is glass over the road it forecasts: evening traffic on I-94 in Minneapolis, sharp in the header and a blur of tail lights behind every panel. It is set in Overpass, a typeface drawn after the lettering of American highway signs, with Overpass Mono for the counts.
+
+<p align="center"><img src="docs/images/phone.webp" width="300" alt="The dashboard on a phone"></p>
 
 ## Results
 
@@ -76,4 +82,4 @@ See [architecture](docs/architecture.md), [data](docs/DATA.md), the [model card]
 
 ## Credits
 
-Data: John Hogue, Metro Interstate Traffic Volume, UCI Machine Learning Repository (2019), CC BY 4.0, with counts from the Minnesota Department of Transportation and weather from OpenWeatherMap. Code: MIT, Mustafa ElSherif.
+Data: John Hogue, Metro Interstate Traffic Volume, UCI Machine Learning Repository (2019), CC BY 4.0, with counts from the Minnesota Department of Transportation and weather from OpenWeatherMap. Photograph: I-94 traffic by Tony Webster, CC BY 2.0. Typefaces: Overpass and Overpass Mono, SIL Open Font License. See [CREDITS.md](CREDITS.md). Code: MIT, Mustafa ElSherif.
