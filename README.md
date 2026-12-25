@@ -20,6 +20,8 @@ Six years of hourly counts from I-94 westbound between Minneapolis and St Paul, 
 
 On the test year, October 2017 to September 2018, which no choice was made on:
 
+![Error a day ahead. Vehicles an hour. Shorter is better.](docs/diagrams/results.webp)
+
 | | |
 |---|---|
 | Mean error a day ahead | **205** vehicles an hour [191–219], against 265 for the usual count for the hour of the week |
@@ -62,6 +64,8 @@ pytest
 ```
 
 ## How it works
+
+![How it works. Six years: Of hourly counts, with 7,629 repeats and 11,976 gaps found. 16 features: Only what is known at the moment of the forecast. Quantile trees: A middle value and two edges. Conformal range: Held 82.1% of hours. Unexplained drops: What neither calendar nor weather explains.](docs/diagrams/how-it-works.webp)
 
 | Step | File |
 |---|---|
